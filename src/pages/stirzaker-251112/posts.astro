@@ -1,8 +1,8 @@
 ---
 import {neon} from '@neondatabase/serverless';
-import {drizzle} from 'drizzle-orm/neon-http';
 import {posts} from '../../db/schema.ts';
 import "../../styles/global.css";
+
 const sql = neon(import.meta.env.DATABASE_URL);
 
 const dateOptions: object = {
@@ -11,12 +11,19 @@ const dateOptions: object = {
     day: "numeric",
 };
 
+import { Pool } from 'pg';
+
+const pool = new Pool({
+    connectionString: import.meta.env.DATABASE_URL,
+    ssl: true,
+});
+
 function formatDate(date:string){
     return new Date(date).toLocaleDateString("en-US", dateOptions);
 }
 
-const db = drizzle({client: sql});
-const records = await db.select().from(posts);
+const client = await pool.connect();
+const records = await client.query('Select * from POSTS');
 ---
 
 <!DOCTYPE html>
@@ -30,7 +37,7 @@ const records = await db.select().from(posts);
     <div class="flex justify-center items-center">
         <div class="grid grid-cols-1 gap-4 w-1/2">
             {
-                records.map((data) =>
+                records.rows.map((data) =>
                         <div class="bg-neutral-800 rounded-lg shadow-md p-4">
                             <div>
                                 <div>{data.title}</div>
