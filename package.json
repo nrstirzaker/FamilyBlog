@@ -10,6 +10,7 @@
     "seed": "node --loader ts-node/esm  ./seeding.ts"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.3.1",
     "@astrojs/node": "^11.2.3",
     "@material-tailwind/html": "3.0.0-beta.7",
     "@neondatabase/serverless": "^1.1.0",
