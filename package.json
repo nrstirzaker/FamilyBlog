@@ -6,18 +6,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "seed": "node --loader ts-node/esm  ./seeding.ts"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/netlify": "^8.3.1",
-    "@astrojs/node": "^11.2.3",
-    "@material-tailwind/html": "3.0.0-beta.7",
     "@neondatabase/serverless": "^1.1.0",
     "@tailwindcss/vite": "^4.1.11",
     "astro": "7.5.4",
     "dotenv": "^17.2.3",
-    "pg": "^8.23.1",
     "tailwindcss": "^4.1.11",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.16"

@@ -1,14 +1,10 @@
 export const prerender = false
 import { defineAction } from "astro:actions";
 import { z } from 'astro/zod';
-import { Pool } from 'pg';
-
-const pool = new Pool({
-    connectionString: import.meta.env.DATABASE_URL,
-    ssl: true,
-});
+import { neon } from '@neondatabase/serverless';
 
 
+export const sql = neon(import.meta.env.DATABASE_URL);
 
 
 export const server = {
@@ -22,21 +18,18 @@ export const server = {
 
         handler: async (formData) => {
 
-            const insertSQL = "INSERT INTO address_book(family_name,email_address,where_first_met) VALUES($1,$2,$3) RETURNING *";
-            const values = [formData.yourFamilyName, formData.emailAddress, formData.whereDidWeFirstMeet];
+            const yourFamilyName: string = formData.yourFamilyName
+            const emailAddress: string = formData.emailAddress
+            const whereDidWeFirstMeet: string = formData.whereDidWeFirstMeet
 
-
-            const client = await pool.connect();
             try {
 
-                await client.query(insertSQL, values);
+                await sql`INSERT INTO address_book(family_name,email_address,where_first_met) values ($(yourFamilyName),$(emailAddress),$(whereDidWeFirstMeet))`;
 
                 // TODO remove the above but add logging
                 // TODO send email confirming registration
             } catch (error: any) {
                 return {"error": {"type":"ServerError", "issues":[{"message": error.message}]}};
-            } finally {
-                client.release();
             }
 
             return {"familyName": "stirzaker"};
