@@ -24,7 +24,7 @@ export const server = {
 
             try {
 
-                await sql`INSERT INTO address_book(family_name,email_address,where_first_met) values ($(yourFamilyName),$(emailAddress),$(whereDidWeFirstMeet))`;
+                await sql`INSERT INTO address_book(family_name,email_address,where_first_met) values (${yourFamilyName},${emailAddress},${whereDidWeFirstMeet})`;
 
                 // TODO remove the above but add logging
                 // TODO send email confirming registration
