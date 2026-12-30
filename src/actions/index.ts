@@ -1,6 +1,6 @@
 export const prerender = false
 import { defineAction } from "astro:actions";
-import { z } from 'astro:schema';
+import { z } from 'astro/zod';
 import { Pool } from 'pg';
 
 const pool = new Pool({
@@ -16,7 +16,7 @@ export const server = {
         accept: 'form',
         input: z.object({
             yourFamilyName: z.string({message:"Please add your family name"}).max(50),
-            emailAddress: z.string({message:'Please add your email address'}).email('Not a valid email address').max(50),
+            emailAddress: z.email().max(50),
             whereDidWeFirstMeet: z.string({message:"For security please say where we first met"}).max(100),
         }),
 
